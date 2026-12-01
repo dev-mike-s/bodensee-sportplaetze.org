@@ -108,10 +108,10 @@ export default function SearchBar() {
                         <input onChange={handleSport}
                                type="radio"
                                name="sports"
-                               value="Fußball"
+                               value="Volleyball"
                                required
                         />
-                        <label htmlFor="fußball">
+                        <label htmlFor="volleyball">
                             Volleyball
                         </label>
                         <br></br>
@@ -130,10 +130,10 @@ export default function SearchBar() {
                         <input onChange={handleSport}
                                type="radio"
                                name="sports"
-                               value="Fußball"
+                               value="Minigolf"
                                required
                         />
-                        <label htmlFor="fußball">
+                        <label htmlFor="minigolf">
                             Minigolf
                         </label>
                         <br></br>

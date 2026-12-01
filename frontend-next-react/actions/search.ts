@@ -1,5 +1,4 @@
-    
-    'use server'
+'use server'
 
     import {prisma} from "@/lib/prisma";
 
@@ -15,11 +14,11 @@
             id: number;
             name: string | null;
             street: string | null;
+            zipcode: number;
             localityId: number;
             locality: {
                 id: number;
                 name: string;
-                zipcode: number;
                 localityType: string | null;
             };
         } | null;
@@ -35,8 +34,6 @@
 
     export async function handleSearch(city: string, sport: string) {
 
-        let result: RawSportfield[] | null = null;
-
         console.log("LOG: Anfrage in actions angekommen!");
 
         if (!city && !sport) {
@@ -44,18 +41,18 @@
         }
 
         try {
-            result = await prisma.sportField.findMany({
+            const result = await prisma.sportField.findMany({
                 where: {
                     sportFieldType: {
                         some: {
                             sportType: {
-                                name: sport
+                                name: sport,
                             }
                         }
                     },
                     address: {
                         locality: {
-                                name: city
+                                name: city,
                         },
                     }
                 },
@@ -63,32 +60,32 @@
                 include: {
                     address: {
                         include: {
-                            locality: true
+                            locality: true,
                         }
                     },
                     sportFieldType: {
                         include: {
-                            sportType: true
+                            sportType: true,
                         }
                     }
                 },
 
             });
-            console.log("LOG: 'search.ts': ");
+            console.log("---LOG: 'search.ts': ");
             console.log(result);
 
+            return result.map((r) => ({
+                id: r.id,
+                name: r.name,
+                rating: r.rating,
+                city: r.address?.locality.name ?? "",
+                street: r.address?.street ?? "",
+                zipcode: r.address?.zipcode ?? null,
+                sports: r.sportFieldType.map((s) => s.sportType.name ?? ""),
+            }));
         } catch (error) {
-            console.error("LOG: Fehler: " );
+            console.error("---LOG: Fehler: " );
             console.error(error);
             return null;
         }
-
-        return result!.map((r: RawSportfield) => ({
-            id: r.id,
-            name: r.name,
-            rating: r.rating,
-            city: r.address?.locality.name ?? "",
-            street: r.address?.street ?? "",
-            sports: r.sportFieldType.map(s => s.sportType.name ?? ""),
-        }));
     }
