@@ -1,3 +1,4 @@
+//not used
 
 export type sportfield = {
     location: string,

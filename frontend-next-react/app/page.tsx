@@ -13,7 +13,7 @@ export default function HomePage() {
             <div className="text-center">
 
                 <h1 className="mt-10">
-                    Willkommen Hobbysportler / <br></br> Sportaktiver
+                    Willkommen Hobbysportlerinnen und <br></br>-Sportler / Sportaktive
                 </h1>
                 <h2 className="mt-5 w-2xl mx-auto">
                     Finde den passenden Sportplatz in deiner Nähe! (Jedoch nur innerhalb 
@@ -31,9 +31,6 @@ export default function HomePage() {
 
                     <SearchBar />
 
-                    <nav>
-                        <Link href="/detail">Details</Link>
-                    </nav>
                 </div>
 
             </div>

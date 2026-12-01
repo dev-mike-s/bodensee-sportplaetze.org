@@ -3,6 +3,7 @@
 
 import styles from './dataCard.module.css';
 import {ISportfield} from './searchBar';
+import Link from "next/link";
 //import {SubmitEvent} from "react";
 //import {handleSearch} from "@/actions/search";
 
@@ -53,13 +54,16 @@ export default function DataCard( {data} : DataCardProps) {
                         </div>
                     ))}
                     
-                    <div className="styles.row">
-                            <button className={styles.button} onClick={() => 
-                                console.log(sportfield)}
-                            >
-                                Platz öffnen (extern)
-                            </button>
-                    </div>
+                <div className={styles.row}>
+
+                    <Link
+                        className={styles.button}
+                        href={`/platz/${sportfield.id}`}
+                    >
+                        Platz öffnen (extern)
+                    </Link>
+                    
+                </div>
 
                 </dl>
             ))} 
