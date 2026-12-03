@@ -6,12 +6,38 @@
 
 import Image from 'next/image'
 import {Menu} from 'lucide-react';
+import {useEffect, useState} from "react";
+
+function useWindowSize() {
+    const [size, setSize] = useState({width: 0, height: 0});
+
+    useEffect(() => {
+        const handleResize = () => {
+            setSize({
+                width: window.innerWidth,
+                height: window.innerHeight
+            });
+        };
+
+        handleResize();
+        window.addEventListener('resize', handleResize);
+
+        return () => {
+            window.removeEventListener('resize', handleResize);
+        };
+    
+    }, []);
+
+    return size;
+}
 
 /**
  * @returns
  * @docs
  */
 export default function Navbar() {
+    const {width, height} = useWindowSize();
+
     return (
         <nav className="relative bg-gray-100">
 
@@ -20,8 +46,8 @@ export default function Navbar() {
                 <div className="relative flex h-40 items-center justify-between">
 
                     <Image src="/logo-desktop.png"
-                           width={300}
-                           height={300}
+                           width={width/4}
+                           height={height/4}
                            alt="brand logo"
                     />
                     <Menu className="m-10"/>
