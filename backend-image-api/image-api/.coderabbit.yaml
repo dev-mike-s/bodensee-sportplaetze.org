@@ -1,0 +1,19 @@
+language: de-DE
+
+reviews:
+  profile: chill
+  high_level_summary: true
+  review_details: true
+  auto_review:
+    enabled: true
+    drafts: false
+
+knowledge_base:
+  linked_repositories:
+    - repository: "dev-mike-s/bodensee-sportplaetze.org/frontend-next-react"
+      instructions: >
+        Next.js-Anwendung mit React, TypeScript und Prisma.
+        Beide Anwendungen verwenden dieselbe PostgreSQL-Datenbank.
+        Prüfe, ob Änderungen der C#-Geschäftslogik
+        Auswirkungen auf das Prisma-Datenmodell
+        oder die bestehende Anwendungslogik haben.
