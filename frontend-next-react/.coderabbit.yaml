@@ -1,0 +1,18 @@
+language: de-DE
+
+reviews:
+  profile: chill
+  high_level_summary: true
+  review_details: true
+  auto_review:
+    enabled: true
+    drafts: false
+
+knowledge_base:
+  linked_repositories:
+    - repository: "dev-mike-s/bodensee-sportplaetze.org/backend-image-api"
+      instructions: >
+        ASP.NET Core API mit eigener Geschäftslogik.
+        Beide Anwendungen verwenden dieselbe PostgreSQL-Datenbank.
+        Prüfe mögliche Auswirkungen von Prisma-Schemaänderungen
+        auf die C#-Anwendung und deren Datenzugriff.
